@@ -1,0 +1,24 @@
+department,path
+1 - Accounting,artifacts/peer_models/model_1_-_Accounting.joblib
+1 - IndustrialEngineering,artifacts/peer_models/model_1_-_IndustrialEngineering.joblib
+1 - MarketAnalysis,artifacts/peer_models/model_1_-_MarketAnalysis.joblib
+1 - Personnel,artifacts/peer_models/model_1_-_Personnel.joblib
+1 - ProjectManagement,artifacts/peer_models/model_1_-_ProjectManagement.joblib
+1 - Purchasing,artifacts/peer_models/model_1_-_Purchasing.joblib
+2 - EmployeeRelations,artifacts/peer_models/model_2_-_EmployeeRelations.joblib
+2 - ManufacturingEngineering,artifacts/peer_models/model_2_-_ManufacturingEngineering.joblib
+2 - Payroll,artifacts/peer_models/model_2_-_Payroll.joblib
+2 - Pricing,artifacts/peer_models/model_2_-_Pricing.joblib
+2 - Research,artifacts/peer_models/model_2_-_Research.joblib
+2 - Sales,artifacts/peer_models/model_2_-_Sales.joblib
+3 - Assembly,artifacts/peer_models/model_3_-_Assembly.joblib
+3 - Contracts,artifacts/peer_models/model_3_-_Contracts.joblib
+3 - FieldService,artifacts/peer_models/model_3_-_FieldService.joblib
+3 - FinancialPlanning,artifacts/peer_models/model_3_-_FinancialPlanning.joblib
+3 - SoftwareManagement,artifacts/peer_models/model_3_-_SoftwareManagement.joblib
+3 - Training,artifacts/peer_models/model_3_-_Training.joblib
+4 - Engineering,artifacts/peer_models/model_4_-_Engineering.joblib
+4 - QualityControl,artifacts/peer_models/model_4_-_QualityControl.joblib
+4 - Safety,artifacts/peer_models/model_4_-_Safety.joblib
+5 - Security,artifacts/peer_models/model_5_-_Security.joblib
+Unknown,artifacts/peer_models/model_Unknown.joblib

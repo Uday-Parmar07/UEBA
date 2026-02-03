@@ -1,0 +1,21 @@
+{
+  "name": "ueba-alerts-chain",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "compile": "hardhat compile",
+    "node": "hardhat node",
+    "node:alt": "hardhat node --port 8546",
+    "deploy:localhost": "hardhat run scripts/deploy.js --network localhost",
+    "deploy:localhostAlt": "hardhat run scripts/deploy.js --network localhostAlt",
+    "deploy:azure": "hardhat run scripts/deploy.js --network azureVm"
+  },
+  "devDependencies": {
+    "dotenv": "^16.4.5",
+    "@nomicfoundation/hardhat-toolbox": "^4.0.0",
+    "hardhat": "^2.22.5"
+  },
+  "dependencies": {
+    "ethers": "^6.11.1"
+  }
+}

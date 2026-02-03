@@ -1,0 +1,77 @@
+{
+  "_format": "hh-sol-cache-2",
+  "files": {
+    "/Users/uday/Downloads/UEBA-TeamMLCops-main/blockchain/contracts/Alerts.sol": {
+      "lastModificationDate": 1765231320601,
+      "contentHash": "9df93a704c128acd74563e5f4a116b18",
+      "sourceName": "contracts/Alerts.sol",
+      "solcConfig": {
+        "version": "0.8.20",
+        "settings": {
+          "optimizer": {
+            "enabled": true,
+            "runs": 200
+          },
+          "evmVersion": "paris",
+          "outputSelection": {
+            "*": {
+              "*": [
+                "abi",
+                "evm.bytecode",
+                "evm.deployedBytecode",
+                "evm.methodIdentifiers",
+                "metadata"
+              ],
+              "": [
+                "ast"
+              ]
+            }
+          }
+        }
+      },
+      "imports": [],
+      "versionPragmas": [
+        "^0.8.20"
+      ],
+      "artifacts": [
+        "Alerts"
+      ]
+    },
+    "/Users/uday/Downloads/UEBA-TeamMLCops-main/blockchain/contracts/UserAlerts.sol": {
+      "lastModificationDate": 1765244764613,
+      "contentHash": "0a36421a03b5b575abc5edda090a3914",
+      "sourceName": "contracts/UserAlerts.sol",
+      "solcConfig": {
+        "version": "0.8.20",
+        "settings": {
+          "optimizer": {
+            "enabled": true,
+            "runs": 200
+          },
+          "evmVersion": "paris",
+          "outputSelection": {
+            "*": {
+              "*": [
+                "abi",
+                "evm.bytecode",
+                "evm.deployedBytecode",
+                "evm.methodIdentifiers",
+                "metadata"
+              ],
+              "": [
+                "ast"
+              ]
+            }
+          }
+        }
+      },
+      "imports": [],
+      "versionPragmas": [
+        "^0.8.20"
+      ],
+      "artifacts": [
+        "UserAlerts"
+      ]
+    }
+  }
+}

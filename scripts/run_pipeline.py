@@ -16,8 +16,8 @@ from src.normalizer import generate_daily_feature_pipeline
 from scripts.run_streaming_demo import build_alerts, compute_scores, summarize_department
 from scripts.train_baseline_model import build_model, load_feature_matrix
 
-DEFAULT_RAW_ROOT = Path("data/subsets/new_users")
-DEFAULT_PROCESSED_ROOT = Path("data/processed/new_users")
+DEFAULT_RAW_ROOT = Path("data/subsets/3000_users")
+DEFAULT_PROCESSED_ROOT = Path("data/processed/3000_users")
 DEFAULT_MODEL_PATH = Path("artifacts/isolation_forest.joblib")
 DEFAULT_SCHEMA_PATH = Path("artifacts/feature_columns.txt")
 DEFAULT_ALERT_THRESHOLD = 70.0

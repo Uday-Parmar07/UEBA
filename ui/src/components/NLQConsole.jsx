@@ -1,7 +1,7 @@
 import { Alert, Card, Form, Input, List, Skeleton, Space, Tag, Typography } from "antd";
 import { useCallback, useState } from "react";
 import { users } from "../data/mockData.js";
-import { useAlerts } from "../context/AlertsContext.jsx";
+import { API_BASE_URL, useAlerts } from "../context/AlertsContext.jsx";
 
 const { Search } = Input;
 const { Text } = Typography;
@@ -19,7 +19,8 @@ const NLQConsole = () => {
       setIsLoading(true);
       setError(null);
       try {
-        const response = await fetch(`/api/nlq?query=${encodeURIComponent(finalQuery)}`);
+        const baseUrl = API_BASE_URL.replace(/\/$/, "");
+        const response = await fetch(`${baseUrl}/nlq?query=${encodeURIComponent(finalQuery)}`);
         if (!response.ok) {
           throw new Error(`Backend responded with ${response.status}`);
         }

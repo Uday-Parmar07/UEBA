@@ -1,9 +1,9 @@
 import { Alert, Card, Col, List, Progress, Row, Space, Statistic, Tag, Typography } from "antd";
-import { useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useParams } from "react-router-dom";
 import TimelineReplay from "./TimelineReplay.jsx";
 import { useMode } from "../context/ModeContext.jsx";
-import { useAlerts } from "../context/AlertsContext.jsx";
+import { API_BASE_URL, useAlerts } from "../context/AlertsContext.jsx";
 import { timelineReplay, userProfiles } from "../data/mockData.js";
 
 const { Title, Text } = Typography;
@@ -12,6 +12,37 @@ const UserDetail = () => {
   const { userId } = useParams();
   const { mode } = useMode();
   const { alerts: liveAlerts } = useAlerts();
+  const [liveProfile, setLiveProfile] = useState(null);
+  const [profileError, setProfileError] = useState(null);
+
+  useEffect(() => {
+    let isMounted = true;
+    setLiveProfile(null);
+    setProfileError(null);
+
+    const loadProfile = async () => {
+      try {
+        const baseUrl = API_BASE_URL.replace(/\/$/, "");
+        const response = await fetch(`${baseUrl}/users/${encodeURIComponent(userId)}`);
+        if (!response.ok) {
+          throw new Error(`Profile API responded with ${response.status}`);
+        }
+        const payload = await response.json();
+        if (isMounted) {
+          setLiveProfile(payload);
+        }
+      } catch (err) {
+        if (isMounted) {
+          setProfileError(err.message ?? "Unable to load profile");
+        }
+      }
+    };
+
+    loadProfile();
+    return () => {
+      isMounted = false;
+    };
+  }, [userId]);
 
   const userAlerts = useMemo(
     () => liveAlerts.filter((alert) => alert.user === userId),
@@ -19,6 +50,9 @@ const UserDetail = () => {
   );
 
   const profile = useMemo(() => {
+    if (liveProfile) {
+      return liveProfile;
+    }
     if (userProfiles[userId]) {
       return userProfiles[userId];
     }
@@ -40,9 +74,12 @@ const UserDetail = () => {
       };
     }
     return userProfiles["UZR-001"];
-  }, [userId, userAlerts]);
+  }, [liveProfile, userId, userAlerts]);
 
   const profileSource = useMemo(() => {
+    if (liveProfile) {
+      return "live";
+    }
     if (userProfiles[userId]) {
       return "mock";
     }
@@ -50,7 +87,9 @@ const UserDetail = () => {
       return "live";
     }
     return "default";
-  }, [userId, userAlerts]);
+  }, [liveProfile, userId, userAlerts]);
+
+  const recentAlerts = liveProfile?.alerts ?? userAlerts;
 
   return (
     <Space direction="vertical" size={24} style={{ width: "100%" }}>
@@ -59,7 +98,7 @@ const UserDetail = () => {
           type="info"
           showIcon
           message="Live profile"
-          description="This user does not have enriched metadata yet. Showing details derived from the latest alerts."
+          description="Showing details derived from the trained model scores and generated alerts."
         />
       )}
       {profileSource === "default" && (
@@ -67,7 +106,7 @@ const UserDetail = () => {
           type="warning"
           showIcon
           message="Using fallback profile"
-          description="No live alerts available for this user. Displaying template profile data."
+          description={profileError || "No live alerts available for this user. Displaying template profile data."}
         />
       )}
 
@@ -77,7 +116,7 @@ const UserDetail = () => {
             <Statistic title="Current Risk Score" value={profile.riskScore} valueStyle={{ color: "#064420" }} />
           </Col>
           <Col xs={24} md={12} lg={6}>
-            <Statistic title="Alerts" value={userAlerts.length} />
+            <Statistic title="Alerts" value={profile.alertCount ?? recentAlerts.length} />
           </Col>
           <Col xs={24} md={12} lg={6}>
             <Statistic title="Department" value={profile.department} />
@@ -175,13 +214,13 @@ const UserDetail = () => {
       {mode === "analyst" && (
         <Card className="stat-card" title="Recent Alerts" bordered={false}>
           <List
-            dataSource={userAlerts}
+            dataSource={recentAlerts}
             renderItem={(item) => (
               <List.Item>
                 <List.Item.Meta
                   title={
                     <Space>
-                      <Text strong>{item.type}</Text>
+                      <Text strong>{item.type ?? "Risk Alert"}</Text>
                       <Tag
                         style={{
                           backgroundColor: "#064420",
@@ -193,7 +232,10 @@ const UserDetail = () => {
                       </Tag>
                     </Space>
                   }
-                  description={item.explanations.join(" • ")}
+                  description={
+                    item.explanations?.join(" • ") ??
+                    `Risk score ${Number(item.risk_score ?? item.riskScore ?? 0).toFixed(1)} on ${item.event_date ?? item.eventDate ?? "-"}`
+                  }
                 />
               </List.Item>
             )}

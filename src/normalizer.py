@@ -72,7 +72,7 @@ def _aggregate_counts(path: Path, chunk_size: int, mapping: dict[str, str]) -> D
 
     frames: list[DataFrame] = []
     usecols = ["date", "user", "activity"]
-    for chunk in pd.read_csv(path, usecols=usecols, chunksize=chunk_size):
+    for chunk in pd.read_csv(path, usecols=usecols, dtype={"user": str}, chunksize=chunk_size):
         chunk["event_date"] = _normalize_event_date(chunk["date"])
         chunk = chunk.dropna(subset=["user", "event_date"])
         chunk["activity"] = chunk["activity"].astype(str).str.strip().str.lower()
@@ -100,6 +100,7 @@ def _aggregate_logon(raw_root: Path, chunk_size: int) -> DataFrame:
     frame = _aggregate_counts(path, chunk_size, mapping)
     if frame.empty:
         return frame
+    frame = frame.reset_index(drop=True)
     frame["logon_total_events"] = frame[["logon_logon_events", "logon_logoff_events"]].sum(axis=1)
     # Failed login features
     if "logon_failed_events" not in frame.columns:
@@ -150,7 +151,7 @@ def _aggregate_file(raw_root: Path, chunk_size: int) -> DataFrame:
         "file delete": "file_delete_events",
     }
 
-    for chunk in pd.read_csv(path, usecols=usecols, chunksize=chunk_size):
+    for chunk in pd.read_csv(path, usecols=usecols, dtype={"user": str}, chunksize=chunk_size):
         chunk["event_date"] = _normalize_event_date(chunk["date"])
         chunk = chunk.dropna(subset=["user", "event_date"])
         chunk["activity"] = chunk["activity"].astype(str).str.strip().str.lower()
@@ -191,7 +192,7 @@ def _aggregate_email(raw_root: Path, chunk_size: int) -> DataFrame:
 
     frames: list[DataFrame] = []
     usecols = ["date", "user", "activity", "size", "attachments"]
-    for chunk in pd.read_csv(path, usecols=usecols, chunksize=chunk_size):
+    for chunk in pd.read_csv(path, usecols=usecols, dtype={"user": str}, chunksize=chunk_size):
         chunk["event_date"] = _normalize_event_date(chunk["date"])
         chunk = chunk.dropna(subset=["user", "event_date"])
         chunk["activity"] = chunk["activity"].astype(str).str.strip().str.lower()
@@ -234,7 +235,7 @@ def _aggregate_http(raw_root: Path, chunk_size: int) -> DataFrame:
     frames: list[DataFrame] = []
     domain_tracker: dict[tuple[str, pd.Timestamp], set[str]] = defaultdict(set)
     usecols = ["date", "user", "url"]
-    for chunk in pd.read_csv(path, usecols=usecols, chunksize=chunk_size):
+    for chunk in pd.read_csv(path, usecols=usecols, dtype={"user": str}, chunksize=chunk_size):
         chunk["event_date"] = _normalize_event_date(chunk["date"])
         chunk = chunk.dropna(subset=["user", "event_date"])
         chunk["http_request_count"] = 1

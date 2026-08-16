@@ -205,4 +205,11 @@ cython_debug/
 marimo/_static/
 marimo/_lsp/
 __marimo__/
-node_modules
+# macOS
+.DS_Store
+
+# Local data and generated pipeline outputs
+data/
+
+# Dependencies
+node_modules/
